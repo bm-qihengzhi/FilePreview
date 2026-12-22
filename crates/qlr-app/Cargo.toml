@@ -1,0 +1,25 @@
+[package]
+name = "qlr-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "FilePreview 可执行体：命令行驱动的一次性预览工具（窗口关闭即退出）"
+
+[[bin]]
+name = "FilePreview"
+path = "src/main.rs"
+
+[features]
+# 帧级分配计数（见 src/alloc_stats.rs）。默认关闭：正式产物不替换全局分配器，
+# 热路径不多一条指令。要看数字时单独构建一份：
+#   cargo build --release -p qlr-app --target-dir target\alloc-stats --features alloc-stats
+alloc-stats = []
+
+[dependencies]
+qlr-core.workspace = true
+qlr-platform.workspace = true
+qlr-render.workspace = true
+windows.workspace = true
+# 1.15.8：自动更新解压发布包（与 qlr-render/office 共用同一 zip 依赖）
+zip.workspace = true

@@ -1,0 +1,15 @@
+/target
+**/UserData
+*.pdb
+*.log
+.DS_Store
+Thumbs.db
+
+# 本地打包产物
+/dist/
+*.zip
+
+# 测试临时目录
+_bench_tmp/
+/baseline/
+_bench/

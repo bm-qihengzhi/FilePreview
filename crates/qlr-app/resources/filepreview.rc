@@ -1,0 +1,35 @@
+// 文件是 UTF-8（无 BOM）存的，必须显式告诉 rc.exe 代码页，
+// 否则中文会按系统 ANSI 代码页解，报 `RC2133: unexpected value in value data`。
+#pragma code_page(65001)
+
+1 ICON "filepreview.ico"
+
+// RT_MANIFEST(24) 的 ID 必须是 1，否则系统不认。
+// 内容见 filepreview.manifest：asInvoker（不提权）+ PerMonitorV2 + Win10 supportedOS。
+1 24 "filepreview.manifest"
+
+1 VERSIONINFO
+FILEVERSION     1,0,0,0
+PRODUCTVERSION  1,0,0,0
+FILEOS          0x40004L
+FILETYPE        0x1L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "FilePreview contributors"
+            VALUE "FileDescription",  "FilePreview - 命令行驱动的一次性文件预览工具"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "InternalName",     "FilePreview"
+            VALUE "LegalCopyright",   "GPL-3.0-or-later"
+            VALUE "OriginalFilename", "FilePreview.exe"
+            VALUE "ProductName",      "FilePreview"
+            VALUE "ProductVersion",   "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 0x04B0
+    END
+END
